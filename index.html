@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FitPlan Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="kicker">Functional workout planner</p>
+          <h1>Build a real weekly plan.</h1>
+          <p>
+            Add your body stats, goal, schedule, location, and equipment. The app
+            generates day-by-day workouts with warm-ups, sets, reps, cardio, and cooldowns.
+          </p>
+        </div>
+        <div class="quote-card">
+          <span>Today</span>
+          <strong>"Do the plan before you judge the plan."</strong>
+        </div>
+      </section>
+
+      <section class="layout">
+        <form id="planForm" class="panel form-panel" novalidate>
+          <div class="panel-heading">
+            <p class="kicker">Your inputs</p>
+            <h2>Preferences</h2>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Age
+              <input id="age" name="age" type="number" min="12" max="90" placeholder="22" required />
+            </label>
+
+            <label>
+              Gender
+              <select id="gender" name="gender" required>
+                <option value="">Select</option>
+                <option value="female">Female</option>
+                <option value="male">Male</option>
+                <option value="other">Other</option>
+              </select>
+            </label>
+
+            <label>
+              Height (cm)
+              <input id="height" name="height" type="number" min="100" max="240" placeholder="175" required />
+            </label>
+
+            <label>
+              Weight (kg)
+              <input id="weight" name="weight" type="number" min="30" max="250" placeholder="70" required />
+            </label>
+
+            <label>
+              Fitness level
+              <select id="level" name="level" required>
+                <option value="">Select</option>
+                <option value="beginner">Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </label>
+
+            <label>
+              Goal
+              <select id="goal" name="goal" required>
+                <option value="">Select</option>
+                <option value="fat_loss">Fat loss</option>
+                <option value="muscle_gain">Muscle gain</option>
+                <option value="strength">Strength</option>
+                <option value="general_fitness">General fitness</option>
+              </select>
+            </label>
+
+            <label>
+              Workout location
+              <select id="location" name="location" required>
+                <option value="">Select</option>
+                <option value="home">Home</option>
+                <option value="gym">Gym</option>
+              </select>
+            </label>
+
+            <label>
+              Equipment available
+              <select id="equipment" name="equipment" required>
+                <option value="">Select</option>
+                <option value="none">None</option>
+                <option value="basic">Basic</option>
+                <option value="full_gym">Full gym</option>
+              </select>
+            </label>
+
+            <label>
+              Days per week
+              <input id="days" name="days" type="number" min="1" max="7" placeholder="4" required />
+            </label>
+
+            <label>
+              Time per session (minutes)
+              <input id="minutes" name="minutes" type="number" min="20" max="120" placeholder="45" required />
+            </label>
+          </div>
+
+          <p id="errorMessage" class="error-message" role="alert"></p>
+
+          <div class="button-row">
+            <button type="submit" class="primary-button">Generate Plan</button>
+            <button type="button" id="regenerateBtn" class="secondary-button">Regenerate Plan</button>
+          </div>
+        </form>
+
+        <section class="panel result-panel">
+          <div class="panel-heading result-heading">
+            <div>
+              <p class="kicker">Generated schedule</p>
+              <h2 id="planTitle">Fill the form to create your plan</h2>
+            </div>
+            <div id="planMeta" class="meta-pill">No plan yet</div>
+          </div>
+
+          <div id="summary" class="summary empty-state">
+            Your weekly workout plan will appear here with warm-up, main workout,
+            sets, reps, instructions, and cooldown for every training day.
+          </div>
+
+          <div id="weeklyPlan" class="weekly-plan"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
