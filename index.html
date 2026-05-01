@@ -14,128 +14,232 @@
   </head>
   <body>
     <main class="app">
-      <section class="hero">
-        <div class="hero-copy">
-          <p class="kicker">Functional workout planner</p>
-          <h1>Build a real weekly plan.</h1>
-          <p>
-            Add your body stats, goal, schedule, location, and equipment. The app
-            generates day-by-day workouts with warm-ups, sets, reps, cardio, and cooldowns.
-          </p>
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="logo" href="#dashboard" data-section-target="dashboard">FitPlan</a>
+        <div class="nav-links">
+          <button type="button" class="nav-link active" data-section-target="dashboard">Dashboard</button>
+          <button type="button" class="nav-link" data-section-target="create-plan">Create Plan</button>
+          <button type="button" class="nav-link" data-section-target="notes">Short Notes</button>
+          <button type="button" class="nav-link" data-section-target="about">About Us</button>
         </div>
-        <div class="quote-card">
-          <span>Today</span>
-          <strong>"Do the plan before you judge the plan."</strong>
-        </div>
+      </nav>
+
+      <section id="dashboard" class="app-section active-section">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="kicker">Functional workout planner</p>
+            <h1>Build a real weekly plan.</h1>
+            <p>
+              Add your body stats, goals, schedule, location, and equipment. The app
+              generates day-by-day workouts with warm-ups, sets, reps, cardio, and cooldowns.
+            </p>
+          </div>
+          <div class="quote-card">
+            <span>Today</span>
+            <strong>"Do the plan before you judge the plan."</strong>
+          </div>
+        </section>
+
+        <section class="dashboard-grid">
+          <article class="panel dashboard-card">
+            <p class="kicker">User overview</p>
+            <h2 id="dashboardTitle">No plan created yet</h2>
+            <p id="dashboardText">
+              Create your first plan to see your goals, training style, equipment setup,
+              and weekly schedule here.
+            </p>
+            <button type="button" class="primary-button compact-button" data-section-target="create-plan">
+              Create Plan
+            </button>
+          </article>
+
+          <article class="panel dashboard-card">
+            <p class="kicker">Last generated plan</p>
+            <div id="dashboardStats" class="mini-stats">
+              <span>Goals: none</span>
+              <span>Days: none</span>
+              <span>Equipment: none</span>
+            </div>
+            <div id="dashboardPreview" class="dashboard-preview">
+              Your most recent plan preview will appear here.
+            </div>
+          </article>
+        </section>
       </section>
 
-      <section class="layout">
-        <form id="planForm" class="panel form-panel" novalidate>
-          <div class="panel-heading">
-            <p class="kicker">Your inputs</p>
-            <h2>Preferences</h2>
-          </div>
-
-          <div class="form-grid">
-            <label>
-              Age
-              <input id="age" name="age" type="number" min="12" max="90" placeholder="22" required />
-            </label>
-
-            <label>
-              Gender
-              <select id="gender" name="gender" required>
-                <option value="">Select</option>
-                <option value="female">Female</option>
-                <option value="male">Male</option>
-                <option value="other">Other</option>
-              </select>
-            </label>
-
-            <label>
-              Height (cm)
-              <input id="height" name="height" type="number" min="100" max="240" placeholder="175" required />
-            </label>
-
-            <label>
-              Weight (kg)
-              <input id="weight" name="weight" type="number" min="30" max="250" placeholder="70" required />
-            </label>
-
-            <label>
-              Fitness level
-              <select id="level" name="level" required>
-                <option value="">Select</option>
-                <option value="beginner">Beginner</option>
-                <option value="intermediate">Intermediate</option>
-                <option value="advanced">Advanced</option>
-              </select>
-            </label>
-
-            <label>
-              Goal
-              <select id="goal" name="goal" required>
-                <option value="">Select</option>
-                <option value="fat_loss">Fat loss</option>
-                <option value="muscle_gain">Muscle gain</option>
-                <option value="strength">Strength</option>
-                <option value="general_fitness">General fitness</option>
-              </select>
-            </label>
-
-            <label>
-              Workout location
-              <select id="location" name="location" required>
-                <option value="">Select</option>
-                <option value="home">Home</option>
-                <option value="gym">Gym</option>
-              </select>
-            </label>
-
-            <label>
-              Equipment available
-              <select id="equipment" name="equipment" required>
-                <option value="">Select</option>
-                <option value="none">None</option>
-                <option value="basic">Basic</option>
-                <option value="full_gym">Full gym</option>
-              </select>
-            </label>
-
-            <label>
-              Days per week
-              <input id="days" name="days" type="number" min="1" max="7" placeholder="4" required />
-            </label>
-
-            <label>
-              Time per session (minutes)
-              <input id="minutes" name="minutes" type="number" min="20" max="120" placeholder="45" required />
-            </label>
-          </div>
-
-          <p id="errorMessage" class="error-message" role="alert"></p>
-
-          <div class="button-row">
-            <button type="submit" class="primary-button">Generate Plan</button>
-            <button type="button" id="regenerateBtn" class="secondary-button">Regenerate Plan</button>
-          </div>
-        </form>
-
-        <section class="panel result-panel">
-          <div class="panel-heading result-heading">
-            <div>
-              <p class="kicker">Generated schedule</p>
-              <h2 id="planTitle">Fill the form to create your plan</h2>
+      <section id="create-plan" class="app-section">
+        <section class="layout">
+          <form id="planForm" class="panel form-panel" novalidate>
+            <div class="panel-heading">
+              <p class="kicker">Your inputs</p>
+              <h2>Preferences</h2>
             </div>
-            <div id="planMeta" class="meta-pill">No plan yet</div>
-          </div>
 
-          <div id="summary" class="summary empty-state">
-            Your weekly workout plan will appear here with warm-up, main workout,
-            sets, reps, instructions, and cooldown for every training day.
-          </div>
+            <div class="form-grid">
+              <label>
+                Age
+                <input id="age" name="age" type="number" min="12" max="90" placeholder="22" required />
+              </label>
 
-          <div id="weeklyPlan" class="weekly-plan"></div>
+              <label>
+                Gender
+                <select id="gender" name="gender" required>
+                  <option value="">Select</option>
+                  <option value="female">Female</option>
+                  <option value="male">Male</option>
+                  <option value="other">Other</option>
+                </select>
+              </label>
+
+              <label>
+                Height (cm)
+                <input id="height" name="height" type="number" min="100" max="240" placeholder="175" required />
+              </label>
+
+              <label>
+                Weight (kg)
+                <input id="weight" name="weight" type="number" min="30" max="250" placeholder="70" required />
+              </label>
+
+              <label>
+                Fitness level
+                <select id="level" name="level" required>
+                  <option value="">Select</option>
+                  <option value="beginner">Beginner</option>
+                  <option value="intermediate">Intermediate</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+
+              <label>
+                Workout location
+                <select id="location" name="location" required>
+                  <option value="">Select</option>
+                  <option value="home">Home</option>
+                  <option value="gym">Gym</option>
+                </select>
+              </label>
+
+              <label>
+                Days per week
+                <input id="days" name="days" type="number" min="1" max="7" placeholder="4" required />
+              </label>
+
+              <label>
+                Time per session (minutes)
+                <input id="minutes" name="minutes" type="number" min="20" max="120" placeholder="45" required />
+              </label>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Goals <span>select one or more</span></legend>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="goals" value="fat_loss" /> Fat loss</label>
+                <label><input type="checkbox" name="goals" value="muscle_gain" /> Muscle gain</label>
+                <label><input type="checkbox" name="goals" value="strength" /> Strength</label>
+                <label><input type="checkbox" name="goals" value="general_fitness" /> General fitness</label>
+                <label><input type="checkbox" name="goals" value="athletic_body" /> Athletic body</label>
+                <label><input type="checkbox" name="goals" value="calisthenics_body" /> Calisthenics body</label>
+              </div>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Equipment <span>select all that apply</span></legend>
+              <div class="checkbox-grid">
+                <label><input type="checkbox" name="equipment" value="none" /> None</label>
+                <label><input type="checkbox" name="equipment" value="dumbbells" /> Dumbbells</label>
+                <label><input type="checkbox" name="equipment" value="barbell" /> Barbell</label>
+                <label><input type="checkbox" name="equipment" value="bands" /> Resistance bands</label>
+                <label><input type="checkbox" name="equipment" value="machines" /> Machines</label>
+                <label><input type="checkbox" name="equipment" value="full_gym" /> Full gym</label>
+              </div>
+            </fieldset>
+
+            <p id="errorMessage" class="error-message" role="alert"></p>
+
+            <div class="button-row">
+              <button type="submit" class="primary-button">Generate Plan</button>
+              <button type="button" id="regenerateBtn" class="secondary-button">Regenerate Plan</button>
+            </div>
+          </form>
+
+          <section class="panel result-panel">
+            <div class="panel-heading result-heading">
+              <div>
+                <p class="kicker">Generated schedule</p>
+                <h2 id="planTitle">Fill the form to create your plan</h2>
+              </div>
+              <div id="planMeta" class="meta-pill">No plan yet</div>
+            </div>
+
+            <div id="summary" class="summary empty-state">
+              Your weekly workout plan will appear here with warm-up, main workout,
+              sets, reps, weight guidance, alternatives, and cooldown for every training day.
+            </div>
+
+            <div class="view-toggle" aria-label="Workout view mode">
+              <button type="button" class="view-button active" data-view="detailed">Detailed View</button>
+              <button type="button" class="view-button" data-view="flashcard">Flashcard Mode</button>
+            </div>
+
+            <div id="weeklyPlan" class="weekly-plan"></div>
+
+            <div id="flashcardView" class="flashcard-view hidden">
+              <div id="flashProgress" class="flash-progress">0/0</div>
+              <article id="flashCard" class="flash-card">
+                Generate a plan to use flashcards.
+              </article>
+              <div class="flash-actions">
+                <button type="button" id="prevExercise" class="secondary-button">Previous</button>
+                <button type="button" id="nextExercise" class="primary-button">Next</button>
+              </div>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section id="notes" class="app-section">
+        <section class="panel content-panel">
+          <p class="kicker">Short notes</p>
+          <h2>Fitness basics that matter</h2>
+          <div class="notes-grid">
+            <article class="note-card">
+              <h3>Progressive overload</h3>
+              <p>Add a little more challenge over time: one extra rep, slightly more weight, cleaner form, or shorter rest.</p>
+            </article>
+            <article class="note-card">
+              <h3>Importance of form</h3>
+              <p>Good form keeps the right muscles working and lowers injury risk. Move slowly before you move heavy.</p>
+            </article>
+            <article class="note-card">
+              <h3>Rest and recovery</h3>
+              <p>Muscles adapt between workouts. Sleep, food, hydration, and rest days make training effective.</p>
+            </article>
+            <article class="note-card">
+              <h3>Sets, reps, intensity</h3>
+              <p>Sets are rounds. Reps are repetitions. Intensity is how hard the set feels, usually tracked with RPE or reps in reserve.</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section id="about" class="app-section">
+        <section class="panel content-panel about-panel">
+          <p class="kicker">About Us</p>
+          <h2>About This Project</h2>
+          <p>
+            This project was created by Pranav Uppal, a student focused on building
+            simple and practical tools to help people improve their fitness and daily routines.
+          </p>
+          <p>
+            The goal is to make structured workouts and fitness guidance accessible
+            through clean, easy-to-use, free applications.
+          </p>
+          <p>If you find this useful, please share it with your friends.</p>
+          <p>
+            For questions, feedback, or collaborations:<br />
+            <a href="mailto:pranavuppalcontact@gmail.com">pranavuppalcontact@gmail.com</a>
+          </p>
         </section>
       </section>
     </main>
